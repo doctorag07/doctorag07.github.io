@@ -180,7 +180,8 @@ footer .logo span{color:#9fc4ca}
 .pdf .m span{background:var(--aqua);color:var(--teal);font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
 .pdf .m a{font:700 15px Archivo,sans-serif;color:var(--red);display:inline-flex;min-height:44px;align-items:center;margin-left:auto;white-space:nowrap}
 .empty{padding:24px;text-align:center;color:var(--mut)}
-.appgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.appgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:1020px){.appgrid{grid-template-columns:minmax(0,1fr)}}
 .ac{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .ac .t{display:flex;gap:14px;align-items:center}
 .ac .t img,.ac .t svg{width:64px;height:64px;border-radius:16px;flex:none}
@@ -197,7 +198,7 @@ footer .logo span{color:#9fc4ca}
 <body>
 <div class="top">
   <div><a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a class="hide" href="https://github.com/doctorag07">GitHub doctorag07</a></div>
-  <div><a href="#library">PDF library</a><a href="#apps">Apps</a><a class="apply" href="https://www.instagram.com/doctorag07/">Request a topic</a></div>
+  <div><a href="#apps">Apps</a><a class="apply" href="https://www.instagram.com/doctorag07/">Request a topic</a></div>
 </div>
 <header>
   <div class="hd">
@@ -212,12 +213,11 @@ footer .logo span{color:#9fc4ca}
         <div class="dd mega">
           <div><strong>MCQ banks</strong><a href="#resources">Surgery MCQs</a><a href="#resources">Medicine MCQs</a></div>
           <div><strong>Written</strong><a href="#resources">SAQ model answers</a><a href="#resources">Clinical case notes</a></div>
-          <div><strong>Planning</strong><a href="#resources">Study plans</a><a href="#library">All PDFs</a></div>
+          <div><strong>Planning</strong><a href="#resources">Study plans</a></div>
         </div></li>
       <li class="has"><a href="#apps">Apps</a>
-        <div class="dd"><a href="#apps">Doctor AG PAST MCQS</a><a href="#apps">Doctor AG House Job Kit</a><a href="#apps">3D Arrhythmia Lab</a><a href="#apps">iPhone web app</a><a href="#apps">MBBS study notes</a></div></li>
+        <div class="dd"><a href="#apps">Doctor AG PAST MCQS</a><a href="#apps">Doctor AG House Job Kit</a><a href="#apps">3D Arrhythmia Lab</a><a href="#apps">iPhone web app</a></div></li>
       <li><a href="#updates">Updates</a></li>
-      <li><a href="#library">Library</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -227,7 +227,7 @@ footer .logo span{color:#9fc4ca}
 <nav class="drawer" id="drawer" aria-label="Mobile menu">
   <button class="x" id="closeBtn" aria-label="Close menu">&times;</button>
   <small>Menu</small>
-  <a href="#home">Home</a><a href="#about">About</a><a href="#resources">Resources</a><a href="#apps">Apps</a><a href="#updates">Updates</a><a href="#library">Library</a><a href="#contact">Contact</a>
+  <a href="#home">Home</a><a href="#about">About</a><a href="#resources">Resources</a><a href="#apps">Apps</a><a href="#updates">Updates</a><a href="#contact">Contact</a>
   <small>Follow</small>
   <a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a href="https://github.com/doctorag07">GitHub doctorag07</a>
 </nav>
@@ -255,16 +255,17 @@ footer .logo span{color:#9fc4ca}
       </svg>
     </div>
     <div class="slide">
-      <div><span class="tag">PDF library</span><h1>Topic-wise PDFs for CATs and finals</h1><p>Past papers sorted by topic, repeats removed and answers checked, following the Final Year MBBS course.</p><div class="row"><a class="btn red" href="#library">Browse the library</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Request a topic</a></div></div>
-      <svg viewBox="0 0 480 360" role="img" aria-label="A stack of four study books: Surgery MCQs, Medicine CAT I to IV, Surgery SAQs and Case notes">
-        <ellipse cx="240" cy="338" rx="200" ry="12" fill="#042c34"/>
-        <g font-family="Archivo,sans-serif" font-weight="800" font-size="19">
-          <rect x="60" y="270" width="340" height="62" rx="6" fill="#e5413a"/><rect x="60" y="270" width="340" height="7" rx="3" fill="#f2756f"/><rect x="380" y="270" width="20" height="62" fill="#b52d27"/><text x="84" y="309" fill="#fff">SURGERY MCQs, TOPIC-WISE</text>
-          <rect x="84" y="206" width="300" height="62" rx="6" fill="#f3f6f4"/><rect x="84" y="206" width="300" height="7" rx="3" fill="#fff"/><rect x="84" y="206" width="20" height="62" fill="#cbd6d2"/><text x="118" y="245" fill="#0d5c6b">MEDICINE CAT I–IV</text>
-          <rect x="50" y="142" width="320" height="62" rx="6" fill="#17899b"/><rect x="50" y="142" width="320" height="7" rx="3" fill="#47b3c3"/><rect x="350" y="142" width="20" height="62" fill="#0f6878"/><text x="74" y="181" fill="#fff">SURGERY SAQs: GI TRACT</text>
-          <rect x="100" y="78" width="270" height="62" rx="6" fill="#bfe6ea"/><rect x="100" y="78" width="270" height="7" rx="3" fill="#e1f5f7"/><rect x="100" y="78" width="20" height="62" fill="#93cfd6"/><text x="136" y="117" fill="#073f4a">CASE NOTES</text>
-        </g>
-        <path d="M300 64l110-44 10 14-108 46z" fill="#f6c14b"/><path d="M300 64l12 16-22 4z" fill="#f3e2c0"/><path d="M410 20l10 14 8-6-8-12z" fill="#e5413a"/>
+      <div><span class="tag">Android app</span><h1>Ready for the ward on day one</h1><p>Doctor AG House Job Kit has emergency drugs, IV fluid calculators, ward templates and a daily clinical case game.</p><div class="row"><a class="btn red" href="#apps">Get the app</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Follow @doctorag07</a></div></div>
+      <svg viewBox="0 0 480 360" role="img" aria-label="A clipboard with a ward checklist beside an IV drip bag">
+        <ellipse cx="240" cy="340" rx="200" ry="12" fill="#042c34"/>
+        <rect x="60" y="60" width="210" height="270" rx="14" fill="#c98b4a"/><rect x="72" y="80" width="186" height="238" rx="6" fill="#fff"/><rect x="125" y="46" width="80" height="34" rx="8" fill="#9aa7ab"/>
+        <g font-family="Archivo,sans-serif" font-weight="700" font-size="15" fill="#073f4a"><text x="92" y="112">Ward round</text></g>
+        <g stroke-width="4" stroke-linecap="round" fill="none"><path d="M92 140l8 8 14-16" stroke="#1f9d63"/><path d="M92 180l8 8 14-16" stroke="#1f9d63"/><path d="M92 220l8 8 14-16" stroke="#1f9d63"/></g>
+        <g fill="#c9dcdf"><rect x="126" y="136" width="110" height="9" rx="4"/><rect x="126" y="176" width="96" height="9" rx="4"/><rect x="126" y="216" width="104" height="9" rx="4"/><rect x="92" y="258" width="140" height="9" rx="4"/><rect x="92" y="276" width="110" height="9" rx="4"/></g>
+        <rect x="345" y="20" width="8" height="320" rx="4" fill="#9fb4b8"/><rect x="310" y="30" width="80" height="8" rx="4" fill="#9fb4b8"/>
+        <path d="M318 44h64v96a32 32 0 0 1-64 0z" fill="#dff1f3" stroke="#fff" stroke-width="3"/><path d="M318 96h64v44a32 32 0 0 1-64 0z" fill="#5cc3d3"/>
+        <text x="350" y="78" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#073f4a">NS</text>
+        <rect x="344" y="172" width="12" height="26" rx="3" fill="#fff"/><path d="M350 198c0 60-40 70-60 110" fill="none" stroke="#e8f6f8" stroke-width="4"/>
       </svg>
     </div>
     <div class="slide">
@@ -287,11 +288,18 @@ footer .logo span{color:#9fc4ca}
   </div>
 </section>
 
+<section class="band" id="apps" style="padding-bottom:24px">
+  <div class="wrap">
+    <div class="head"><h2>Apps</h2><p>Free Android downloads from GitHub. On iPhone, open the web app in Safari and choose Add to Home Screen.</p></div>
+    <div class="appgrid" id="appList"></div>
+  </div>
+</section>
+
 <section class="stats" aria-label="At a glance">
   <svg class="ecg" id="ecg" aria-hidden="true"></svg>
   <div class="nums">
     <div><b>3</b><span>Android apps</span></div>
-    <div><b id="pdfN">29</b><span>PDF study resources</span></div>
+    <div><b>Free</b><span>Android downloads</span></div>
     <div><b>CAT I–IV</b><span>Plus Final Professional papers</span></div>
     <div><b>170</b><span>Medicine CAT MCQs, system-wise</span></div>
   </div>
@@ -334,7 +342,6 @@ footer .logo span{color:#9fc4ca}
       <blockquote>“I built these because I needed them. A past paper is the clearest map of what examiners actually ask.”</blockquote>
       <p>Each collection started as my own revision for CATs and the Final Professional exam. Sorting questions by topic showed which areas come up again and again, and that is where the study plans put the most time.</p>
       <div class="row"><a class="btn teal" href="#resources">Read the collections</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Message me on Instagram</a></div>
-      <p class="note">Draft message for this page; rewrite it in your own words.</p>
     </div>
   </div>
 </section>
@@ -354,25 +361,6 @@ footer .logo span{color:#9fc4ca}
       <div><h3 class="k">Latest</h3><div class="news" id="news"></div></div>
       <div><h3 class="k">Coming up</h3><div class="ev" id="ev"></div></div>
     </div>
-    <p class="note">Update items and dates are sample entries; edit them to match your posts.</p>
-  </div>
-</section>
-
-<section class="band lib" id="library">
-  <div class="wrap">
-    <div class="head"><h2>PDF library</h2><p id="libCount"></p></div>
-    <div class="bar"><div class="filters" id="filters"></div><input id="q" type="search" placeholder="Search, e.g. hernia" aria-label="Search the PDF library" autocomplete="off"></div>
-    <div class="plist" id="plist"></div>
-    <p class="empty" id="empty" hidden>No PDF matches that search.</p>
-    <p class="note">PDFs are shared on Instagram for now. Each button turns into a direct download once its link is added.</p>
-  </div>
-</section>
-
-<section class="band" id="apps">
-  <div class="wrap">
-    <div class="head"><h2>Apps</h2><p>Free Android downloads from GitHub. On iPhone, open the web app in Safari and choose Add to Home Screen.</p></div>
-    <div class="appgrid" id="appList"></div>
-    <p class="note">Android may ask you to allow installs from your browser the first time.</p>
   </div>
 </section>
 
@@ -380,7 +368,7 @@ footer .logo span{color:#9fc4ca}
   <div class="wrap">
     <h2>Ready to revise smarter?</h2>
     <p>Start with the past MCQs, then work through the SAQs and case notes for your next exam.</p>
-    <div class="row"><a class="btn red" href="#apps">Get the app</a><a class="btn ghost" href="#library">PDF library</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Follow @doctorag07 &#8594;</a></div>
+    <div class="row"><a class="btn red" href="#apps">Get the app</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Follow @doctorag07 &#8594;</a></div>
   </div>
 </section>
 </main>
@@ -392,7 +380,7 @@ footer .logo span{color:#9fc4ca}
         <a class="logo" href="#home" style="padding:0"><img src="img/logo.png" alt="" width="48" height="48"><div><b>DoctorAG</b><span>Educational Resources</span></div></a>
         <p style="margin-top:14px">Topic-wise study resources for Final Year MBBS, built from real past papers.</p>
       </div>
-      <div><h4>Explore</h4><a href="#about">About</a><a href="#resources">Collections</a><a href="#updates">Updates</a><a href="#library">PDF library</a></div>
+      <div><h4>Explore</h4><a href="#about">About</a><a href="#resources">Collections</a><a href="#updates">Updates</a></div>
       <div><h4>Collections</h4><a href="#resources">Surgery MCQs</a><a href="#resources">Medicine MCQs</a><a href="#resources">SAQ model answers</a><a href="#resources">Clinical case notes</a></div>
       <div><h4>Contact</h4><a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a href="https://github.com/doctorag07">GitHub doctorag07</a><p style="margin-top:6px">Hyderabad, Sindh, Pakistan</p></div>
     </div>
@@ -405,9 +393,7 @@ footer .logo span{color:#9fc4ca}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="box">
     <h3 id="mTitle"></h3>
-    <p class="note" id="mDesc"></p>
     <ul id="mList"></ul>
-    <p class="note">Full PDFs and app links are shared on Instagram.</p>
     <div class="row"><a class="btn red" href="https://www.instagram.com/doctorag07/">Ask on Instagram</a><button class="btn ghost" id="mClose" style="color:var(--ink)">Close</button></div>
   </div>
 </div>
@@ -448,56 +434,12 @@ const ev=[
 document.getElementById('ev').innerHTML=ev.map(e=>`<article><div class="d">${e.d}<span>${e.m} 2027</span></div><div><small>${e.k}</small><h3>${e.n}</h3><p>${e.p}</p></div></article>`).join('');
 
 const GH='https://github.com/doctorag07/html-to-apk./releases/download/';
-const subj={S:['Surgery','#e5413a',''],M:['Medicine','#0d5c6b',''],B:['Basic sciences','#17899b',''],P:['Study plans','#f6c14b','lt'],D:['MDCAT','#073f4a','']};
-const pdfs=[
- ['S','Surgery MCQs, topic-wise','Paper I and Paper II past-paper MCQs typed out with correct answers.','MCQs'],
- ['S','Combined Surgery MCQ bank','Five Surgery MCQ banks merged into one topic-wise PDF, repeats removed.','MCQs'],
- ['S','Isra Surgery MCQ bank','141 MCQs across 21 topics from several past-paper sources.','MCQs'],
- ['S','Surgery CAT-I MCQ bank','CAT-I past MCQs compiled by topic.','MCQs'],
- ['S','Surgery CAT-II MCQ bank','Liver, biliary tree, spleen, colorectal, orthopaedics and anaesthesia.','MCQs'],
- ['S','Surgery CAT-II SAQ bank','Past SAQs on the CAT-II topics, sorted by system.','SAQs'],
- ['S','Surgery CAT-III MCQ and SAQ bank','Hernia, haemorrhoids, fissure and fistula, kidney diseases, colorectal carcinoma, BPH and anaesthesia.','MCQs and SAQs'],
- ['S','Surgery SAQs: GI tract','Small intestine, appendix, colon, rectum and anal canal, obstruction, UC and Crohn\'s, with key clues.','SAQs'],
- ['S','General Surgery textbook','A full General Surgery text written for Final Year MBBS.','Book'],
- ['S','Penetrating abdominal trauma','ATLS-based clinical case notes.','Notes'],
- ['S','Blunt abdominal trauma','ATLS-based clinical case notes.','Notes'],
- ['S','Liver transplantation','An overview written for Final Year MBBS students.','Notes'],
- ['S','Shock','Formatted revision notes on shock.','Notes'],
- ['M','Medicine CAT-I to IV MCQs','All 170 CAT MCQs arranged system-wise, with answers checked against Davidson\'s.','MCQs'],
- ['M','Medicine MCQs, topic-wise','Every MCQ from the Medicine 1 and 2 past papers, sorted by the Paper I and Paper II course.','MCQs'],
- ['M','Medicine CAT-II MCQ banks','Haematology, nephrology and psychiatry.','MCQs'],
- ['M','Medicine CAT-III MCQ bank','Neurology, dermatology and infectious diseases, topic by topic.','MCQs'],
- ['M','Medicine CAT-III answer key','55 exam MCQs with verified answers and explanations.','Answer key'],
- ['M','Medicine CAT-IV SAQ answers','Model answers on infectious diseases, hepatology, pulmonology and endocrinology.','SAQs'],
- ['M','Antiphospholipid syndrome','Formatted revision notes.','Notes'],
- ['B','Physiology: blood module question bank','Past-paper questions from the blood module.','Questions'],
- ['B','Haematology and immunology priority guide','Module topics ranked by exam yield.','Guide'],
- ['B','CVS module priority guide','Anatomy, physiology and biochemistry topics ranked by yield.','Guide'],
- ['P','Final exams study plan','Surgery theory first, then Medicine, with OSCE preparation built in.','Plan'],
- ['P','Medicine and Surgery rescue plan','A six-month plan to close syllabus gaps.','Plan'],
- ['P','Medicine CAT-II schedule','An 11-day plan, updated after topics were removed.','Plan'],
- ['P','Medicine CAT-IV topics by priority','The CAT-IV syllabus ranked from highest to lowest yield.','Guide'],
- ['P','First Professional timetable and schedule','Batch 2026 exam dates with study windows mapped to each paper.','Plan'],
- ['D','MDCAT Physics: work and energy','Concise notes for MDCAT preparation.','Notes']
-].map(([k,n,d,t],i)=>({k,n,d,t,u:''}));
-const N=pdfs.length;
-document.getElementById('pdfN').textContent=N;
-let filt='all';
-const fEl=document.getElementById('filters'),qEl=document.getElementById('q'),list=document.getElementById('plist'),empty=document.getElementById('empty');
-fEl.innerHTML=[['all','All',N],...Object.entries(subj).map(([k,v])=>[k,v[0],pdfs.filter(p=>p.k===k).length])].map(([k,l,c])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${l}<b>${c}</b></button>`).join('');
-const render=()=>{const q=qEl.value.trim().toLowerCase();const r=pdfs.filter(p=>(filt==='all'||p.k===filt)&&(!q||(p.n+' '+p.d+' '+p.t+' '+subj[p.k][0]).toLowerCase().includes(q)));
- list.innerHTML=r.map(p=>{const s=subj[p.k];return `<article class="pdf"><div class="cv ${s[2]}" style="background:${s[1]}">${s[0]}<span>PDF</span></div><div><h3>${p.n}</h3><p>${p.d}</p><div class="m"><span>${p.t}</span>${p.u?`<a href="${p.u}">Open PDF &#8594;</a>`:`<a href="${IG}">Request &#8594;</a>`}</div></div></article>`}).join('');
- empty.hidden=r.length>0;document.getElementById('libCount').textContent=`${N} PDFs across Surgery, Medicine, basic sciences, study plans and MDCAT. Showing ${r.length}.`};
-fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-qEl.addEventListener('input',render);
-render();
 const apps=[
  {i:'<img src="img/logo.png" alt="">',n:'Doctor AG PAST MCQS',v:'Doctor AG MBBS v3.1 · Android and iPhone',f:['Past-paper MCQs by year and topic, with timed mocks, custom tests and search','SAQs where you write and save your own answers','One-line short-recall flashcards','Scores, accuracy, streaks and daily goals for each subject'],b:[['Download APK',GH+'build-9/Doctor-AG-MBBS-v3.1-debug.apk','red'],['Open web app (iPhone)','https://doctorag07.github.io/html-to-apk./','ghost']],x:'Also listed on APKPure as Doctor AG PAST MCQS.'},
  {i:'<img src="img/logo.png" alt="">',n:'Doctor AG House Job Kit',v:'v1.0 · Android',f:['Emergency drugs and IV fluid calculators for maintenance, drip rate and burns','Clinical scores and ward templates: presentation, SOAP, SBAR and labs','Case of the Day clinical game with points and streaks'],b:[['Download APK',GH+'build-10/Doctor-AG-House-Job-Kit-v1.0-debug.apk','red']]},
- {i:'<img src="img/arrhythmia.png" alt="">',n:'3D Arrhythmia Lab',v:'Android',f:['A 3D heart showing how the impulse travels from SA node to ventricles','17 rhythms to explore','Heart sounds and murmurs'],b:[['Download APK',GH+'build-6/3D-Arrhythmia-Lab-build6.apk','red']]},
- {i:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17899b"/><rect x="18" y="12" width="28" height="40" rx="3" fill="#fff"/><rect x="23" y="20" width="18" height="4" rx="2" fill="#e5413a"/><rect x="23" y="29" width="18" height="3" rx="1.5" fill="#9fc4ca"/><rect x="23" y="36" width="14" height="3" rx="1.5" fill="#9fc4ca"/></svg>',n:'MBBS study notes',v:'Open notes on GitHub',f:['Asthma notes','Stroke notes','Emergency medicine notes'],b:[['Asthma','https://github.com/doctorag07/mbbs-study-tools/blob/main/Asthma-notes.md','ghost'],['Stroke','https://github.com/doctorag07/mbbs-study-tools/blob/main/Stroke-notes.md','ghost'],['Emergency','https://github.com/doctorag07/mbbs-study-tools/blob/main/emergency-notes.md','ghost']]}
+ {i:'<img src="img/arrhythmia.png" alt="">',n:'3D Arrhythmia Lab',v:'Android',f:['A 3D heart showing how the impulse travels from SA node to ventricles','17 rhythms to explore','Heart sounds and murmurs'],b:[['Download APK',GH+'build-6/3D-Arrhythmia-Lab-build6.apk','red']]}
 ];
-document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac"><div class="t">${a.i}<div><h3>${a.n}</h3><span>${a.v}</span></div></div><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul>${a.x?`<p class="note" style="margin:0">${a.x}</p>`:''}<div class="row">${a.b.map(([l,h,c])=>`<a class="btn ${c}" href="${h}">${l}</a>`).join('')}</div></article>`).join('');
+document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac"><div class="t">${a.i}<div><h3>${a.n}</h3><span>${a.v}</span></div></div><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul>${a.x?``:''}<div class="row">${a.b.map(([l,h,c])=>`<a class="btn ${c}" href="${h}">${l}</a>`).join('')}</div></article>`).join('');
 
 
 const modal=document.getElementById('modal');
