@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoctorAG Educational Resources</title>
+<meta name="description" content="Topic-wise Medicine and Surgery MCQs, SAQs, case notes and study plans for Final Year MBBS, plus free Android apps, by Doctor AG.">
+<meta property="og:title" content="DoctorAG Educational Resources">
+<meta property="og:description" content="Topic-wise MBBS MCQs, SAQs, notes and free study apps by Doctor AG.">
+<meta property="og:image" content="https://doctorag07.github.io/img/logo.png">
+<meta property="og:url" content="https://doctorag07.github.io/">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student-made medical study brand, confident and clinical
+   IDEA the hospital case file and ECG strip: scrub-teal fields, a red trace marks what matters
+   PICTURE hero slider of drawn products: app on a phone, a stack of topic-wise PDFs, a heart with its rhythm strip
+   COLOUR white ground, deep scrub teal fields, pale aqua support, ECG red accent
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: slide text in a left column, drawing large on the right; phone: title, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061719);--ink:light-dark(#0c1f22,#e6f2f3);--mut:light-dark(#4b6266,#9fb9bd);--aqua:light-dark(#e2f2f4,#0c2a2e);--line:light-dark(#d3e3e5,#1c3c41);--card:light-dark(#fff,#0a2226);--teal:light-dark(#0d5c6b,#5cc3d3);--deep:#073f4a;--foot:#04272e;--red:#e5413a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#c9312b}
+.btn.ghost{border-color:currentColor;background:transparent}
+.btn.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.btn.teal{background:var(--teal);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{background:var(--deep);color:#d8eef1;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:8px max(5vw,16px)}
+.top div{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.top a{text-decoration:none;color:#fff}
+.top a:hover{text-decoration:underline}
+.top .apply{background:var(--red);padding:3px 12px;border-radius:5px;font-weight:700}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:48px;height:48px;flex:none}
+.logo b{display:block;font:800 21px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.logo span{display:block;font-size:14px;color:var(--mut)}
+.nav{display:flex;list-style:none;margin:0;padding:0;gap:2px}
+.nav>li{position:relative}
+.nav>li>a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;font-weight:600}
+.nav>li>a:hover,.nav>li:focus-within>a{background:var(--aqua)}
+.has>a::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 0 0 8px}
+.dd{display:none;position:absolute;top:100%;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;gap:6px 28px;box-shadow:0 10px 28px rgba(0,0,0,.12);min-width:250px}
+.dd.mega{grid-template-columns:repeat(3,max-content);left:-120px}
+.has:hover>.dd,.has:focus-within>.dd{display:grid}
+.dd strong{display:block;font:700 14px Archivo,sans-serif;color:var(--teal);margin-bottom:4px}
+.dd a{display:block;padding:6px 0;text-decoration:none;white-space:nowrap}
+.dd a:hover{color:var(--red)}
+.menu{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.menu svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(340px,88vw);background:var(--card);z-index:60;transform:translateX(100%);transition:transform .25s;padding:16px 20px 30px;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.2);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.shade{position:fixed;inset:0;background:rgba(2,20,24,.5);z-index:55;display:none}
+.shade.on{display:block}
+.drawer .x{float:right;width:44px;height:44px;font-size:30px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer}
+.drawer a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.drawer small{display:block;margin:18px 0 2px;color:var(--teal);font:700 14px Archivo,sans-serif}
+@media(max-width:1020px){.nav{display:none}.menu{display:inline-grid;place-items:center}}
+.hero{background:var(--deep);color:#fff}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px,calc((100% - 1240px)/2)) 8px}
+.slide h1{font-size:clamp(34px,5vw,56px)}
+.slide p{font-size:18px;color:#cfe7eb;margin:16px 0 26px;max-width:34ch}
+.slide .row{display:flex;flex-wrap:wrap;gap:12px}
+.slide .tag{display:inline-block;background:#0e5966;color:#bfeaf0;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;margin-bottom:16px}
+.slide svg{width:100%;height:auto;max-height:400px;display:block}
+.ctrl{display:flex;align-items:center;gap:10px;padding:10px max(5vw,16px,calc((100% - 1240px)/2)) 24px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:2px solid #5d97a1;background:transparent;color:#fff;cursor:pointer;font-size:20px}
+.ctrl button:hover{background:#0e5966}
+.dots{display:flex;gap:4px}
+.dots button{width:30px;border:0;border-radius:0;height:44px;background:none;padding:0;position:relative}
+.dots button::after{content:"";position:absolute;left:4px;right:4px;top:20px;height:4px;border-radius:2px;background:#3f7f8a}
+.dots button[aria-current=true]::after{background:var(--red)}
+.stats{position:relative;border-bottom:1px solid var(--line)}
+.ecg{height:60px;display:block;width:100%}
+.ecg path{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.ecg path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}.drawer{transition:none}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:6px max(5vw,16px) 36px;max-width:1340px;margin:0 auto}
+.nums b{display:block;font:800 clamp(36px,5vw,54px)/1 Archivo,sans-serif;color:var(--teal);letter-spacing:-.03em}
+.nums span{color:var(--mut);font-weight:600}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about p{color:var(--mut);margin-top:16px;max-width:62ch}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.vals div{background:var(--aqua);border-radius:10px;padding:18px}
+.vals p{margin-top:6px;font-size:15.5px}
+.about figure{margin:0;background:var(--aqua);border-radius:14px;padding:16px;position:relative}
+.about figcaption{position:absolute;left:28px;bottom:28px;background:var(--red);color:#fff;font:700 14px Archivo,sans-serif;padding:6px 12px;border-radius:6px}
+.msg{background:var(--aqua)}
+.msg .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:center}
+.msg .who{text-align:center}
+.msg .who svg{width:min(100%,300px);height:auto}
+.msg .who b{display:block;font:800 22px Archivo,sans-serif;margin-top:10px}
+.msg .who span{color:var(--mut)}
+.msg blockquote{margin:22px 0;padding:0;font:600 clamp(20px,2.4vw,26px)/1.35 Archivo,sans-serif;color:var(--teal)}
+.msg p{max-width:62ch}
+.msg .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.note{font-size:13.5px;color:var(--mut);margin-top:12px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.head p{color:var(--mut);max-width:52ch}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.col .art{height:150px;display:block}
+.col .art svg{width:100%;height:100%;display:block}
+.col .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.col p{color:var(--mut);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{background:var(--aqua);color:var(--teal);font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.col button{align-self:start;background:none;border:0;padding:8px 0;min-height:44px;color:var(--red);font:700 16px Archivo,sans-serif;cursor:pointer}
+.col button:hover{text-decoration:underline}
+.more{display:inline-block;margin-top:24px;font:700 16px Archivo,sans-serif;color:var(--teal)}
+.upd{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.upd h3.k{margin-bottom:14px;color:var(--teal)}
+.news{display:grid;gap:14px}
+.news article{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.news svg{width:120px;height:90px;border-radius:8px;display:block}
+.news small{color:var(--red);font-weight:700}
+.news p{color:var(--mut);font-size:15.5px;margin-top:4px}
+.ev{display:grid;gap:12px}
+.ev article{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ev .d{background:var(--deep);color:#fff;border-radius:10px;text-align:center;padding:8px 4px;font:800 26px/1 Archivo,sans-serif}
+.ev .d span{display:block;font-size:13px;font-weight:700;color:#9fdbe4;margin-top:4px}
+.ev small{color:var(--teal);font-weight:700}
+.ev p{color:var(--mut);font-size:15.5px}
+.lib{background:var(--aqua)}
+.cta{background:var(--deep);color:#fff;text-align:center}
+.cta p{color:#cfe7eb;margin:14px auto 26px;max-width:50ch;font-size:18px}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{background:var(--foot);color:#bcd9de;font-size:15.5px}
+.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font:700 16px Archivo,sans-serif;color:#fff;margin:0 0 10px}
+footer a{display:block;padding:4px 0;text-decoration:none;color:#bcd9de}
+footer a:hover{color:#fff}
+footer .logo b{color:#fff}
+footer .logo span{color:#9fc4ca}
+.legal{border-top:1px solid #174850;margin-top:32px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fab svg{width:28px;height:28px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(2,20,24,.6);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.box{background:var(--card);border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:24px}
+.box ul{margin:14px 0;padding-left:20px}
+.box li{padding:3px 0}
+.box .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.box .note{margin-top:0}
+.logo img{width:48px;height:48px;flex:none;border-radius:50%}
+.msg .who img{width:min(100%,220px);height:auto;border-radius:50%;display:block;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.filters b{opacity:.7;margin-left:4px}
+#q{min-height:46px;width:min(100%,300px);padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px "Source Sans 3",sans-serif}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pdf{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;align-items:start}
+.pdf .cv{height:78px;border-radius:3px 7px 7px 3px;box-shadow:inset 6px 0 0 rgba(0,0,0,.18);color:#fff;font:800 11px/1.1 Archivo,sans-serif;padding:8px 5px 6px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.pdf .cv.lt{color:#3a2c00}
+.pdf h3{font-size:17.5px}
+.pdf p{color:var(--mut);font-size:15px;margin:4px 0 4px}
+.pdf .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pdf .m span{background:var(--aqua);color:var(--teal);font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pdf .m a{font:700 15px Archivo,sans-serif;color:var(--red);display:inline-flex;min-height:44px;align-items:center;margin-left:auto;white-space:nowrap}
+.empty{padding:24px;text-align:center;color:var(--mut)}
+.appgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.ac .t{display:flex;gap:14px;align-items:center}
+.ac .t img,.ac .t svg{width:64px;height:64px;border-radius:16px;flex:none}
+.ac .t span{color:var(--mut);font-size:14.5px;display:block}
+.ac ul{margin:0;padding-left:18px;color:var(--mut);font-size:15.5px}
+.ac li{padding:2px 0}
+.ac .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.ac .btn{min-height:44px;font-size:15px;padding:0 16px}
+.ac .btn.ghost{color:var(--ink)}
+@media(max-width:900px){.cols,.books,.apps{grid-template-columns:repeat(2,minmax(0,1fr))}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.upd,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.slide{grid-template-columns:minmax(0,1fr);gap:8px}.slide svg{max-height:250px}.slide p{margin:12px 0 18px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.vals,.cols,.appgrid,.ft{grid-template-columns:minmax(0,1fr)}.msg .wrap{grid-template-columns:minmax(0,1fr)}.msg .who svg{width:180px}.top .hide{display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a class="hide" href="https://github.com/doctorag07">GitHub doctorag07</a></div>
+  <div><a href="#library">PDF library</a><a href="#apps">Apps</a><a class="apply" href="https://www.instagram.com/doctorag07/">Request a topic</a></div>
+</div>
+<header>
+  <div class="hd">
+    <a class="logo" href="#home" aria-label="DoctorAG Educational Resources home">
+      <img src="img/logo.png" alt="" width="48" height="48">
+      <div><b>DoctorAG</b><span>Educational Resources</span></div>
+    </a>
+    <ul class="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="has"><a href="#resources">Resources</a>
+        <div class="dd mega">
+          <div><strong>MCQ banks</strong><a href="#resources">Surgery MCQs</a><a href="#resources">Medicine MCQs</a></div>
+          <div><strong>Written</strong><a href="#resources">SAQ model answers</a><a href="#resources">Clinical case notes</a></div>
+          <div><strong>Planning</strong><a href="#resources">Study plans</a><a href="#library">All PDFs</a></div>
+        </div></li>
+      <li class="has"><a href="#apps">Apps</a>
+        <div class="dd"><a href="#apps">Doctor AG PAST MCQS</a><a href="#apps">Doctor AG House Job Kit</a><a href="#apps">3D Arrhythmia Lab</a><a href="#apps">iPhone web app</a><a href="#apps">MBBS study notes</a></div></li>
+      <li><a href="#updates">Updates</a></li>
+      <li><a href="#library">Library</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<div class="shade" id="shade"></div>
+<nav class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="x" id="closeBtn" aria-label="Close menu">&times;</button>
+  <small>Menu</small>
+  <a href="#home">Home</a><a href="#about">About</a><a href="#resources">Resources</a><a href="#apps">Apps</a><a href="#updates">Updates</a><a href="#library">Library</a><a href="#contact">Contact</a>
+  <small>Follow</small>
+  <a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a href="https://github.com/doctorag07">GitHub doctorag07</a>
+</nav>
+
+<main>
+<section class="hero" id="home" aria-label="Featured">
+  <div class="slides" id="slides">
+    <div class="slide">
+      <div><span class="tag">Android app</span><h1>Every past MCQ, in your pocket</h1><p>Doctor AG PAST MCQS puts Medicine and Surgery MCQs and SAQs into one offline app.</p><div class="row"><a class="btn red" href="#apps">Get the app</a><a class="btn ghost" href="#resources">See collections</a></div></div>
+      <svg viewBox="0 0 480 360" role="img" aria-label="A phone showing a multiple choice question, beside a red Surgery MCQs book">
+        <ellipse cx="250" cy="340" rx="190" ry="12" fill="#042c34"/>
+        <rect x="40" y="176" width="200" height="158" rx="8" fill="#e5413a"/><rect x="40" y="176" width="20" height="158" rx="4" fill="#b52d27"/><rect x="40" y="176" width="200" height="6" rx="3" fill="#f2756f"/>
+        <text x="78" y="236" font-family="Archivo,sans-serif" font-weight="800" font-size="24" fill="#fff">SURGERY</text><text x="78" y="264" font-family="Archivo,sans-serif" font-weight="800" font-size="24" fill="#fff">MCQs</text><text x="78" y="296" font-family="Archivo,sans-serif" font-weight="700" font-size="12" fill="#ffd9d6">Paper I and Paper II</text>
+        <rect x="236" y="14" width="176" height="326" rx="28" fill="#0a1a1e"/><rect x="246" y="28" width="156" height="298" rx="19" fill="#f4fbfc"/>
+        <path d="M246 47a19 19 0 0 1 19-19h118a19 19 0 0 1 19 19v31H246z" fill="#0d5c6b"/>
+        <text x="262" y="60" font-family="Archivo,sans-serif" font-weight="700" font-size="13" fill="#fff">Q 37 of 141</text><text x="262" y="73" font-family="sans-serif" font-size="10" fill="#bfeaf0">Hernia</text>
+        <rect x="262" y="92" width="124" height="8" rx="4" fill="#bdd3d7"/><rect x="262" y="106" width="96" height="8" rx="4" fill="#bdd3d7"/>
+        <g font-family="Archivo,sans-serif" font-weight="700" font-size="13">
+          <rect x="262" y="128" width="124" height="32" rx="8" fill="#fff" stroke="#cfe0e3"/><text x="274" y="149" fill="#0d5c6b">A</text><rect x="292" y="141" width="70" height="6" rx="3" fill="#d6e4e6"/>
+          <rect x="262" y="168" width="124" height="32" rx="8" fill="#daf4e7" stroke="#1f9d63" stroke-width="2"/><text x="274" y="189" fill="#1f9d63">B</text><rect x="292" y="181" width="60" height="6" rx="3" fill="#9fd9bb"/>
+          <rect x="262" y="208" width="124" height="32" rx="8" fill="#fff" stroke="#cfe0e3"/><text x="274" y="229" fill="#0d5c6b">C</text><rect x="292" y="221" width="76" height="6" rx="3" fill="#d6e4e6"/>
+          <rect x="262" y="248" width="124" height="32" rx="8" fill="#fff" stroke="#cfe0e3"/><text x="274" y="269" fill="#0d5c6b">D</text><rect x="292" y="261" width="54" height="6" rx="3" fill="#d6e4e6"/>
+        </g>
+        <rect x="262" y="298" width="124" height="6" rx="3" fill="#d6e4e6"/><rect x="262" y="298" width="33" height="6" rx="3" fill="#e5413a"/>
+      </svg>
+    </div>
+    <div class="slide">
+      <div><span class="tag">PDF library</span><h1>Topic-wise PDFs for CATs and finals</h1><p>Past papers sorted by topic, repeats removed and answers checked, following the Final Year MBBS course.</p><div class="row"><a class="btn red" href="#library">Browse the library</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Request a topic</a></div></div>
+      <svg viewBox="0 0 480 360" role="img" aria-label="A stack of four study books: Surgery MCQs, Medicine CAT I to IV, Surgery SAQs and Case notes">
+        <ellipse cx="240" cy="338" rx="200" ry="12" fill="#042c34"/>
+        <g font-family="Archivo,sans-serif" font-weight="800" font-size="19">
+          <rect x="60" y="270" width="340" height="62" rx="6" fill="#e5413a"/><rect x="60" y="270" width="340" height="7" rx="3" fill="#f2756f"/><rect x="380" y="270" width="20" height="62" fill="#b52d27"/><text x="84" y="309" fill="#fff">SURGERY MCQs, TOPIC-WISE</text>
+          <rect x="84" y="206" width="300" height="62" rx="6" fill="#f3f6f4"/><rect x="84" y="206" width="300" height="7" rx="3" fill="#fff"/><rect x="84" y="206" width="20" height="62" fill="#cbd6d2"/><text x="118" y="245" fill="#0d5c6b">MEDICINE CAT I–IV</text>
+          <rect x="50" y="142" width="320" height="62" rx="6" fill="#17899b"/><rect x="50" y="142" width="320" height="7" rx="3" fill="#47b3c3"/><rect x="350" y="142" width="20" height="62" fill="#0f6878"/><text x="74" y="181" fill="#fff">SURGERY SAQs: GI TRACT</text>
+          <rect x="100" y="78" width="270" height="62" rx="6" fill="#bfe6ea"/><rect x="100" y="78" width="270" height="7" rx="3" fill="#e1f5f7"/><rect x="100" y="78" width="20" height="62" fill="#93cfd6"/><text x="136" y="117" fill="#073f4a">CASE NOTES</text>
+        </g>
+        <path d="M300 64l110-44 10 14-108 46z" fill="#f6c14b"/><path d="M300 64l12 16-22 4z" fill="#f3e2c0"/><path d="M410 20l10 14 8-6-8-12z" fill="#e5413a"/>
+      </svg>
+    </div>
+    <div class="slide">
+      <div><span class="tag">Interactive tool</span><h1>See the rhythm, not just the strip</h1><p>3D Arrhythmia Lab turns ECG patterns into a heart you can turn and explore on your phone.</p><div class="row"><a class="btn red" href="#apps">Explore apps</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Follow @doctorag07</a></div></div>
+      <svg viewBox="0 0 480 360" role="img" aria-label="A drawn heart above an ECG rhythm strip">
+        <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#f4b9b5" stroke-width="1"/></pattern><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f06a62"/><stop offset="1" stop-color="#b52d27"/></linearGradient></defs>
+        <ellipse cx="240" cy="340" rx="200" ry="12" fill="#042c34"/>
+        <path d="M240 250C140 190 104 128 146 88c34-32 78-18 94 18 16-36 60-50 94-18 42 40 6 102-94 162z" fill="url(#hg)"/>
+        <path d="M168 104c14-14 34-14 46-2" fill="none" stroke="#ffb3ad" stroke-width="8" stroke-linecap="round"/>
+        <path d="M232 72c-4-22 8-44 30-52M262 76c8-18 26-28 44-26" fill="none" stroke="#17899b" stroke-width="14" stroke-linecap="round"/>
+        <rect x="40" y="232" width="400" height="96" rx="6" fill="#fdecea"/><rect x="40" y="232" width="400" height="96" rx="6" fill="url(#grid)"/>
+        <path d="M48 284h40l8-8 8 8h12l6 8 10-46 10 58 6-20h22q14-16 28 0h40l8-8 8 8h12l6 8 10-46 10 58 6-20h22q14-16 28 0h40" fill="none" stroke="#0a1a1e" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="ctrl">
+    <button id="prev" aria-label="Previous slide">&#8592;</button>
+    <div class="dots" id="dots"></div>
+    <button id="next" aria-label="Next slide">&#8594;</button>
+  </div>
+</section>
+
+<section class="stats" aria-label="At a glance">
+  <svg class="ecg" id="ecg" aria-hidden="true"></svg>
+  <div class="nums">
+    <div><b>3</b><span>Android apps</span></div>
+    <div><b id="pdfN">29</b><span>PDF study resources</span></div>
+    <div><b>CAT I–IV</b><span>Plus Final Professional papers</span></div>
+    <div><b>170</b><span>Medicine CAT MCQs, system-wise</span></div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Welcome to DoctorAG Educational Resources</h2>
+      <p>Made by Doctor Abdul Ghaffar, a Final Year MBBS student at Isra University, Hyderabad. Every resource starts from real past papers and course outlines, then gets sorted by topic so revision follows the syllabus instead of the paper.</p>
+      <p>The collections cover Surgery and Medicine from CAT-I through the Final Professional exam, with clinical notes, viva practice and paced study plans for students who like to revise step by step.</p>
+      <div class="vals">
+        <div><h3>Past-paper first</h3><p>Questions come from real CATs and finals, not guesswork.</p></div>
+        <div><h3>Topic-wise</h3><p>Each bank follows the Paper I and Paper II syllabus.</p></div>
+        <div><h3>Paced</h3><p>Plans built for steady, step-by-step revision.</p></div>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 400 320" role="img" aria-label="An open case file with a stethoscope and a pen">
+        <rect x="40" y="40" width="320" height="250" rx="10" fill="#0d5c6b"/>
+        <rect x="56" y="30" width="140" height="250" rx="6" fill="#fff"/><rect x="204" y="30" width="140" height="250" rx="6" fill="#f6fbfb"/>
+        <g fill="#c7dadd"><rect x="72" y="58" width="90" height="10" rx="5" fill="#e5413a"/><rect x="72" y="84" width="108" height="7" rx="3"/><rect x="72" y="100" width="96" height="7" rx="3"/><rect x="72" y="116" width="104" height="7" rx="3"/><rect x="72" y="146" width="70" height="10" rx="5" fill="#0d5c6b"/><rect x="72" y="170" width="108" height="7" rx="3"/><rect x="72" y="186" width="88" height="7" rx="3"/><rect x="220" y="58" width="80" height="10" rx="5" fill="#0d5c6b"/><rect x="220" y="84" width="108" height="7" rx="3"/><rect x="220" y="100" width="100" height="7" rx="3"/><rect x="220" y="116" width="108" height="7" rx="3"/><rect x="220" y="132" width="76" height="7" rx="3"/></g>
+        <path d="M220 170h20l6-10 8 26 8-34 6 18h52" fill="none" stroke="#e5413a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M110 300c-30-10-40-60-10-80s70 10 60 50" fill="none" stroke="#0a1a1e" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="276" r="16" fill="#9fb4b8" stroke="#0a1a1e" stroke-width="5"/>
+        <path d="M300 300l60-120 10 6-58 120z" fill="#f6c14b"/>
+      </svg>
+      <figcaption>Final Year MBBS</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band msg" id="message">
+  <div class="wrap">
+    <div class="who">
+      <img src="img/logo.png" alt="Doctor AG badge logo" width="192" height="192">
+      <b>Doctor AG</b><span>Founder, DoctorAG Educational Resources</span>
+    </div>
+    <div>
+      <h2>Revise from the papers, then practise on the ward</h2>
+      <blockquote>“I built these because I needed them. A past paper is the clearest map of what examiners actually ask.”</blockquote>
+      <p>Each collection started as my own revision for CATs and the Final Professional exam. Sorting questions by topic showed which areas come up again and again, and that is where the study plans put the most time.</p>
+      <div class="row"><a class="btn teal" href="#resources">Read the collections</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Message me on Instagram</a></div>
+      <p class="note">Draft message for this page; rewrite it in your own words.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resources">
+  <div class="wrap">
+    <div class="head"><h2>Six resource collections</h2><p>Open a collection to see the topics inside. Every PDF carries DoctorAG branding.</p></div>
+    <div class="cols" id="cols"></div>
+    <a class="more" href="https://www.instagram.com/doctorag07/">Need a topic that is not here? Ask on Instagram &#8594;</a>
+  </div>
+</section>
+
+<section class="band" id="updates" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Updates and what's next</h2></div>
+    <div class="upd">
+      <div><h3 class="k">Latest</h3><div class="news" id="news"></div></div>
+      <div><h3 class="k">Coming up</h3><div class="ev" id="ev"></div></div>
+    </div>
+    <p class="note">Update items and dates are sample entries; edit them to match your posts.</p>
+  </div>
+</section>
+
+<section class="band lib" id="library">
+  <div class="wrap">
+    <div class="head"><h2>PDF library</h2><p id="libCount"></p></div>
+    <div class="bar"><div class="filters" id="filters"></div><input id="q" type="search" placeholder="Search, e.g. hernia" aria-label="Search the PDF library" autocomplete="off"></div>
+    <div class="plist" id="plist"></div>
+    <p class="empty" id="empty" hidden>No PDF matches that search.</p>
+    <p class="note">PDFs are shared on Instagram for now. Each button turns into a direct download once its link is added.</p>
+  </div>
+</section>
+
+<section class="band" id="apps">
+  <div class="wrap">
+    <div class="head"><h2>Apps</h2><p>Free Android downloads from GitHub. On iPhone, open the web app in Safari and choose Add to Home Screen.</p></div>
+    <div class="appgrid" id="appList"></div>
+    <p class="note">Android may ask you to allow installs from your browser the first time.</p>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <h2>Ready to revise smarter?</h2>
+    <p>Start with the past MCQs, then work through the SAQs and case notes for your next exam.</p>
+    <div class="row"><a class="btn red" href="#apps">Get the app</a><a class="btn ghost" href="#library">PDF library</a><a class="btn ghost" href="https://www.instagram.com/doctorag07/">Follow @doctorag07 &#8594;</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#home" style="padding:0"><img src="img/logo.png" alt="" width="48" height="48"><div><b>DoctorAG</b><span>Educational Resources</span></div></a>
+        <p style="margin-top:14px">Topic-wise study resources for Final Year MBBS, built from real past papers.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#about">About</a><a href="#resources">Collections</a><a href="#updates">Updates</a><a href="#library">PDF library</a></div>
+      <div><h4>Collections</h4><a href="#resources">Surgery MCQs</a><a href="#resources">Medicine MCQs</a><a href="#resources">SAQ model answers</a><a href="#resources">Clinical case notes</a></div>
+      <div><h4>Contact</h4><a href="https://www.instagram.com/doctorag07/">Instagram @doctorag07</a><a href="https://github.com/doctorag07">GitHub doctorag07</a><p style="margin-top:6px">Hyderabad, Sindh, Pakistan</p></div>
+    </div>
+    <div class="legal"><span>© 2026 DoctorAG Educational Resources</span><span>An independent student project, not an official Isra University website.</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://www.instagram.com/doctorag07/" aria-label="Message Doctor AG on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <p class="note" id="mDesc"></p>
+    <ul id="mList"></ul>
+    <p class="note">Full PDFs and app links are shared on Instagram.</p>
+    <div class="row"><a class="btn red" href="https://www.instagram.com/doctorag07/">Ask on Instagram</a><button class="btn ghost" id="mClose" style="color:var(--ink)">Close</button></div>
+  </div>
+</div>
+
+<script>
+{
+const IG='https://www.instagram.com/doctorag07/';
+const art={
+ knife:'<rect width="200" height="120" fill="#073f4a"/><path d="M30 80h90l40-22c6-3 10 4 4 8L124 92H30z" fill="#dfe9eb"/><path d="M30 80h90v12H30z" fill="#9fb4b8"/><rect x="22" y="78" width="14" height="16" rx="3" fill="#e5413a"/>',
+ heart:'<rect width="200" height="120" fill="#e5413a"/><path d="M100 98C62 76 50 52 66 38c12-11 28-6 34 6 6-12 22-17 34-6 16 14 4 38-34 60z" fill="#fff"/><path d="M20 70h40l6-8 8 20 8-30 6 18h92" fill="none" stroke="#073f4a" stroke-width="3" stroke-linejoin="round"/>',
+ pen:'<rect width="200" height="120" fill="#bfe6ea"/><rect x="46" y="18" width="86" height="92" rx="4" fill="#fff"/><g fill="#9fc4ca"><rect x="58" y="32" width="56" height="6" rx="3" fill="#0d5c6b"/><rect x="58" y="48" width="62" height="5" rx="2"/><rect x="58" y="60" width="50" height="5" rx="2"/><rect x="58" y="72" width="60" height="5" rx="2"/></g><path d="M120 100l44-64 8 5-44 64-10 4z" fill="#e5413a"/>',
+ folder:'<rect width="200" height="120" fill="#17899b"/><path d="M40 30h40l8 10h72v62H40z" fill="#073f4a"/><path d="M40 48h120v54H40z" fill="#f6c14b"/><rect x="56" y="62" width="50" height="6" rx="3" fill="#073f4a"/><path d="M118 84h10l4-8 6 16 5-12h14" fill="none" stroke="#e5413a" stroke-width="3"/>',
+ cal:'<rect width="200" height="120" fill="#f3f6f4"/><rect x="52" y="20" width="96" height="86" rx="8" fill="#fff" stroke="#0d5c6b" stroke-width="3"/><rect x="52" y="20" width="96" height="22" rx="8" fill="#0d5c6b"/>'+[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${62+c*21}" y="${50+r*13}" width="15" height="9" rx="2" fill="${r*4+c<9?'#17899b':'#d6e4e6'}"/>`).join('')).join(''),
+ phone:'<rect width="200" height="120" fill="#073f4a"/><rect x="72" y="12" width="56" height="100" rx="10" fill="#0a1a1e"/><rect x="77" y="20" width="46" height="84" rx="5" fill="#f4fbfc"/><rect x="83" y="30" width="34" height="5" rx="2" fill="#bdd3d7"/><rect x="83" y="44" width="34" height="11" rx="3" fill="#daf4e7" stroke="#1f9d63"/><rect x="83" y="60" width="34" height="11" rx="3" fill="#fff" stroke="#cfe0e3"/><rect x="83" y="76" width="34" height="11" rx="3" fill="#fff" stroke="#cfe0e3"/>'
+};
+const cols=[
+ {n:'Surgery MCQ banks',a:'knife',d:'Topic-wise MCQs from CAT-I to CAT-III and Final Professional papers, sorted into Paper I and Paper II with correct answers.',t:['CAT I–III','Paper I and II','With answers'],i:['Hernia','Haemorrhoids, fissure and fistula','Colorectal carcinoma','BPH and kidney diseases','Liver, biliary tree and spleen','Anaesthesia block']},
+ {n:'Medicine MCQ banks',a:'heart',d:'Medicine CAT-I to CAT-IV MCQs arranged system-wise, with correct options checked against Davidson\'s.',t:['170 MCQs','System-wise',"Davidson's"],i:['Haematology','Nephrology','Psychiatry','Neurology and dermatology','Infectious diseases','Endocrinology and diabetes']},
+ {n:'SAQ model answers',a:'pen',d:'Well-arranged answers to past SAQs, with key clues and high-yield exam points added.',t:['Model answers','Key clues','High-yield'],i:['Small intestine and appendix','Colon, rectum and anal canal','Intestinal obstruction','Ulcerative colitis and Crohn\'s disease','Medicine CAT-IV SAQs']},
+ {n:'Clinical case notes',a:'folder',d:'Structured notes for case-based learning, OSCE and viva, written ward-style.',t:['ATLS-based','CBL','Viva'],i:['Penetrating abdominal trauma','Blunt abdominal trauma','Shock','Antiphospholipid syndrome','Liver transplantation','Dengue, malaria, typhoid and HIV']},
+ {n:'Study plans and guides',a:'cal',d:'Paced schedules and priority-ranked topic lists so the highest-yield topics come first.',t:['Priority-ranked','Paced plans'],i:['Medicine and Surgery rescue plan (6 months)','Medicine CAT-II schedule (11 days)','Final exam plan: Surgery first, then Medicine','Haematology and immunology priority guide','CVS module priority guide']},
+ {n:'Apps and interactive tools',a:'phone',d:'Offline Android apps for practising MCQs, preparing for house job and learning rhythms.',t:['Android','Offline'],i:['Doctor AG PAST MCQS','Doctor AG House Job Kit','3D Arrhythmia Lab']}
+];
+const svg=(k,h)=>`<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]}</svg>`;
+document.getElementById('cols').innerHTML=cols.map((c,x)=>`<article class="col"><div class="art">${svg(c.a)}</div><div class="bd"><h3>${c.n}</h3><p>${c.d}</p><div class="tags">${c.t.map(t=>`<span>${t}</span>`).join('')}</div><button data-i="${x}">View contents &#8594;</button></div></article>`).join('');
+
+const news=[
+ {a:'phone',d:'Dec 2026',k:'App',n:'Doctor AG PAST MCQS on APKPure',p:'Medicine and Surgery MCQs and SAQs in one offline Android app.'},
+ {a:'folder',d:'Dec 2026',k:'App',n:'Doctor AG House Job Kit',p:'A house job survival kit and a clinical case game in one app.'},
+ {a:'knife',d:'Nov 2026',k:'PDF',n:'Surgery MCQ banks merged',p:'Five banks combined into one topic-wise PDF with repeats removed.'}
+];
+document.getElementById('news').innerHTML=news.map(n=>`<article>${svg(n.a)}<div><small>${n.k} · ${n.d}</small><h3>${n.n}</h3><p>${n.p}</p></div></article>`).join('');
+const ev=[
+ {d:'01',m:'Jan',k:'Series',n:'House job notes',p:'Short ward guides from the first weeks of house job.'},
+ {d:'15',m:'Jan',k:'PDF',n:'Medicine MCQs, topic-wise',p:'Final Professional Medicine MCQs arranged by system.'},
+ {d:'01',m:'Feb',k:'Practice',n:'Viva question sets',p:'Long-case and short-case viva questions by system.'}
+];
+document.getElementById('ev').innerHTML=ev.map(e=>`<article><div class="d">${e.d}<span>${e.m} 2027</span></div><div><small>${e.k}</small><h3>${e.n}</h3><p>${e.p}</p></div></article>`).join('');
+
+const GH='https://github.com/doctorag07/html-to-apk./releases/download/';
+const subj={S:['Surgery','#e5413a',''],M:['Medicine','#0d5c6b',''],B:['Basic sciences','#17899b',''],P:['Study plans','#f6c14b','lt'],D:['MDCAT','#073f4a','']};
+const pdfs=[
+ ['S','Surgery MCQs, topic-wise','Paper I and Paper II past-paper MCQs typed out with correct answers.','MCQs'],
+ ['S','Combined Surgery MCQ bank','Five Surgery MCQ banks merged into one topic-wise PDF, repeats removed.','MCQs'],
+ ['S','Isra Surgery MCQ bank','141 MCQs across 21 topics from several past-paper sources.','MCQs'],
+ ['S','Surgery CAT-I MCQ bank','CAT-I past MCQs compiled by topic.','MCQs'],
+ ['S','Surgery CAT-II MCQ bank','Liver, biliary tree, spleen, colorectal, orthopaedics and anaesthesia.','MCQs'],
+ ['S','Surgery CAT-II SAQ bank','Past SAQs on the CAT-II topics, sorted by system.','SAQs'],
+ ['S','Surgery CAT-III MCQ and SAQ bank','Hernia, haemorrhoids, fissure and fistula, kidney diseases, colorectal carcinoma, BPH and anaesthesia.','MCQs and SAQs'],
+ ['S','Surgery SAQs: GI tract','Small intestine, appendix, colon, rectum and anal canal, obstruction, UC and Crohn\'s, with key clues.','SAQs'],
+ ['S','General Surgery textbook','A full General Surgery text written for Final Year MBBS.','Book'],
+ ['S','Penetrating abdominal trauma','ATLS-based clinical case notes.','Notes'],
+ ['S','Blunt abdominal trauma','ATLS-based clinical case notes.','Notes'],
+ ['S','Liver transplantation','An overview written for Final Year MBBS students.','Notes'],
+ ['S','Shock','Formatted revision notes on shock.','Notes'],
+ ['M','Medicine CAT-I to IV MCQs','All 170 CAT MCQs arranged system-wise, with answers checked against Davidson\'s.','MCQs'],
+ ['M','Medicine MCQs, topic-wise','Every MCQ from the Medicine 1 and 2 past papers, sorted by the Paper I and Paper II course.','MCQs'],
+ ['M','Medicine CAT-II MCQ banks','Haematology, nephrology and psychiatry.','MCQs'],
+ ['M','Medicine CAT-III MCQ bank','Neurology, dermatology and infectious diseases, topic by topic.','MCQs'],
+ ['M','Medicine CAT-III answer key','55 exam MCQs with verified answers and explanations.','Answer key'],
+ ['M','Medicine CAT-IV SAQ answers','Model answers on infectious diseases, hepatology, pulmonology and endocrinology.','SAQs'],
+ ['M','Antiphospholipid syndrome','Formatted revision notes.','Notes'],
+ ['B','Physiology: blood module question bank','Past-paper questions from the blood module.','Questions'],
+ ['B','Haematology and immunology priority guide','Module topics ranked by exam yield.','Guide'],
+ ['B','CVS module priority guide','Anatomy, physiology and biochemistry topics ranked by yield.','Guide'],
+ ['P','Final exams study plan','Surgery theory first, then Medicine, with OSCE preparation built in.','Plan'],
+ ['P','Medicine and Surgery rescue plan','A six-month plan to close syllabus gaps.','Plan'],
+ ['P','Medicine CAT-II schedule','An 11-day plan, updated after topics were removed.','Plan'],
+ ['P','Medicine CAT-IV topics by priority','The CAT-IV syllabus ranked from highest to lowest yield.','Guide'],
+ ['P','First Professional timetable and schedule','Batch 2026 exam dates with study windows mapped to each paper.','Plan'],
+ ['D','MDCAT Physics: work and energy','Concise notes for MDCAT preparation.','Notes']
+].map(([k,n,d,t],i)=>({k,n,d,t,u:''}));
+const N=pdfs.length;
+document.getElementById('pdfN').textContent=N;
+let filt='all';
+const fEl=document.getElementById('filters'),qEl=document.getElementById('q'),list=document.getElementById('plist'),empty=document.getElementById('empty');
+fEl.innerHTML=[['all','All',N],...Object.entries(subj).map(([k,v])=>[k,v[0],pdfs.filter(p=>p.k===k).length])].map(([k,l,c])=>`<button data-f="${k}" aria-pressed="${k==='all'}">${l}<b>${c}</b></button>`).join('');
+const render=()=>{const q=qEl.value.trim().toLowerCase();const r=pdfs.filter(p=>(filt==='all'||p.k===filt)&&(!q||(p.n+' '+p.d+' '+p.t+' '+subj[p.k][0]).toLowerCase().includes(q)));
+ list.innerHTML=r.map(p=>{const s=subj[p.k];return `<article class="pdf"><div class="cv ${s[2]}" style="background:${s[1]}">${s[0]}<span>PDF</span></div><div><h3>${p.n}</h3><p>${p.d}</p><div class="m"><span>${p.t}</span>${p.u?`<a href="${p.u}">Open PDF &#8594;</a>`:`<a href="${IG}">Request &#8594;</a>`}</div></div></article>`}).join('');
+ empty.hidden=r.length>0;document.getElementById('libCount').textContent=`${N} PDFs across Surgery, Medicine, basic sciences, study plans and MDCAT. Showing ${r.length}.`};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;fEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+qEl.addEventListener('input',render);
+render();
+const apps=[
+ {i:'<img src="img/logo.png" alt="">',n:'Doctor AG PAST MCQS',v:'Doctor AG MBBS v3.1 · Android and iPhone',f:['Past-paper MCQs by year and topic, with timed mocks, custom tests and search','SAQs where you write and save your own answers','One-line short-recall flashcards','Scores, accuracy, streaks and daily goals for each subject'],b:[['Download APK',GH+'build-9/Doctor-AG-MBBS-v3.1-debug.apk','red'],['Open web app (iPhone)','https://doctorag07.github.io/html-to-apk./','ghost']],x:'Also listed on APKPure as Doctor AG PAST MCQS.'},
+ {i:'<img src="img/logo.png" alt="">',n:'Doctor AG House Job Kit',v:'v1.0 · Android',f:['Emergency drugs and IV fluid calculators for maintenance, drip rate and burns','Clinical scores and ward templates: presentation, SOAP, SBAR and labs','Case of the Day clinical game with points and streaks'],b:[['Download APK',GH+'build-10/Doctor-AG-House-Job-Kit-v1.0-debug.apk','red']]},
+ {i:'<img src="img/arrhythmia.png" alt="">',n:'3D Arrhythmia Lab',v:'Android',f:['A 3D heart showing how the impulse travels from SA node to ventricles','17 rhythms to explore','Heart sounds and murmurs'],b:[['Download APK',GH+'build-6/3D-Arrhythmia-Lab-build6.apk','red']]},
+ {i:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17899b"/><rect x="18" y="12" width="28" height="40" rx="3" fill="#fff"/><rect x="23" y="20" width="18" height="4" rx="2" fill="#e5413a"/><rect x="23" y="29" width="18" height="3" rx="1.5" fill="#9fc4ca"/><rect x="23" y="36" width="14" height="3" rx="1.5" fill="#9fc4ca"/></svg>',n:'MBBS study notes',v:'Open notes on GitHub',f:['Asthma notes','Stroke notes','Emergency medicine notes'],b:[['Asthma','https://github.com/doctorag07/mbbs-study-tools/blob/main/Asthma-notes.md','ghost'],['Stroke','https://github.com/doctorag07/mbbs-study-tools/blob/main/Stroke-notes.md','ghost'],['Emergency','https://github.com/doctorag07/mbbs-study-tools/blob/main/emergency-notes.md','ghost']]}
+];
+document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac"><div class="t">${a.i}<div><h3>${a.n}</h3><span>${a.v}</span></div></div><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul>${a.x?`<p class="note" style="margin:0">${a.x}</p>`:''}<div class="row">${a.b.map(([l,h,c])=>`<a class="btn ${c}" href="${h}">${l}</a>`).join('')}</div></article>`).join('');
+
+
+const modal=document.getElementById('modal');
+let lastBtn=null;
+const openM=i=>{const c=cols[i];document.getElementById('mTitle').textContent=c.n;document.getElementById('mDesc').textContent=c.d;document.getElementById('mList').innerHTML=c.i.map(t=>`<li>${t}</li>`).join('');modal.classList.add('on');document.getElementById('mClose').focus()};
+const closeM=()=>{modal.classList.remove('on');if(lastBtn)lastBtn.focus()};
+document.getElementById('cols').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){lastBtn=b;openM(+b.dataset.i)}});
+document.getElementById('mClose').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
+
+const drawer=document.getElementById('drawer'),shade=document.getElementById('shade'),mb=document.getElementById('menuBtn');
+const setD=on=>{drawer.classList.toggle('on',on);shade.classList.toggle('on',on);mb.setAttribute('aria-expanded',on)};
+mb.addEventListener('click',()=>setD(true));
+document.getElementById('closeBtn').addEventListener('click',()=>setD(false));
+shade.addEventListener('click',()=>setD(false));
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))setD(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();setD(false)}});
+
+const track=document.getElementById('slides'),slides=[...track.children],dots=document.getElementById('dots');
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const db=[...dots.children];
+let cur=0;
+const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mark=()=>{cur=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));db.forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+track.addEventListener('scroll',()=>requestAnimationFrame(mark));
+db.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.querySelector('.hero').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+mark();
+let paused=false;
+const hero=document.querySelector('.hero');
+['mouseenter','focusin','touchstart'].forEach(ev=>hero.addEventListener(ev,()=>paused=true,{passive:true}));
+hero.addEventListener('mouseleave',()=>paused=false);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!paused&&!document.hidden)go(cur+1)},7000);
+
+const ecg=document.getElementById('ecg');
+const drawEcg=()=>{const W=ecg.clientWidth,H=60,m=H/2;let d=`M0 ${m}`;for(let x=0;x<W;x+=190){d+=` L${x+40} ${m} Q${x+50} ${m-8} ${x+60} ${m} L${x+76} ${m} L${x+82} ${m+6} L${x+90} 4 L${x+98} ${H-6} L${x+104} ${m} L${x+122} ${m} Q${x+137} ${m-14} ${x+152} ${m} L${x+190} ${m}`}ecg.setAttribute('viewBox',`0 0 ${W} ${H}`);ecg.innerHTML=`<path pathLength="1" d="${d}"${drawn?' style="animation:none;stroke-dashoffset:0"':''}/>`;if(W>0)setTimeout(()=>drawn=true,3000)};
+let drawn=false;
+const ro=new ResizeObserver(drawEcg);ro.observe(ecg);
+}
+</script>
+</body>
+</html>
