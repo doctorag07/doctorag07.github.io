@@ -57,14 +57,26 @@ nav a:hover{background:var(--aqua)}
 .ac .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
 .ac .btn.ghost{color:var(--ink)}
 .pdfs{background:var(--aqua)}
-.drive{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.drive svg{width:72px;height:72px}
-.drive p{color:var(--mut);margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+#q{min-height:46px;flex:1 1 220px;max-width:320px;margin-left:auto;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px "Source Sans 3",sans-serif}
+.grp{margin-bottom:26px}
+.grp h3{font-size:18px;color:var(--teal);margin-bottom:10px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.pf{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;min-height:60px}
+.pf:hover{border-color:var(--teal)}
+.pf i{flex:none;width:38px;height:46px;border-radius:3px 6px 6px 3px;background:var(--red);color:#fff;font:800 10px Archivo,sans-serif;font-style:normal;display:grid;place-items:end center;padding-bottom:6px;box-shadow:inset 4px 0 0 rgba(0,0,0,.2)}
+.pf b{display:block;font-weight:700;line-height:1.25}
+.pf span{font-size:13.5px;color:var(--mut)}
+.pf em{margin-left:auto;font:700 14px Archivo,sans-serif;font-style:normal;color:var(--red);white-space:nowrap}
+.all{display:inline-flex;margin-top:4px;font:700 15px Archivo,sans-serif;color:var(--teal)}
+.empty{color:var(--mut);padding:16px 0}
 footer{background:#04272e;color:#bcd9de;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 footer a{color:#fff}
 @media(max-width:960px){.apps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}.drive{grid-template-columns:minmax(0,1fr)}.drive svg{width:56px;height:56px}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}#q{max-width:none;margin-left:0}}
 </style>
 </head>
 <body>
@@ -96,12 +108,11 @@ footer a{color:#fff}
 
 <section class="band pdfs" id="pdfs">
   <div class="wrap">
-    <div class="head"><h2>PDFs</h2><p>All study PDFs are in one Google Drive folder. Open it to view or download.</p></div>
-    <a class="drive" href="https://drive.google.com/drive/folders/1wSX7PqAk5svsVjqTDExMWpmgbaZh9qIm" style="text-decoration:none">
-      <svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="16" fill="#073f4a"/><path d="M14 22h18l5 6h21v26H14z" fill="#f6c14b"/><path d="M14 32h44v22H14z" fill="#ffd56a"/><rect x="24" y="38" width="24" height="4" rx="2" fill="#e5413a"/></svg>
-      <div><h3>Final Year 2026</h3><p>MCQs, SAQs and notes for Medicine and Surgery.</p></div>
-      <span class="btn red">Open folder</span>
-    </a>
+    <div class="head"><h2>PDFs</h2><p id="pcount">Final Year MBBS PDFs for Medicine and Surgery. Tap any PDF to open or download it.</p></div>
+    <div class="tabs" id="tabs"><button data-s="all" aria-pressed="true">All</button><button data-s="Medicine" aria-pressed="false">Medicine</button><button data-s="Surgery" aria-pressed="false">Surgery</button><input id="q" type="search" placeholder="Search, e.g. hernia" aria-label="Search PDFs" autocomplete="off"></div>
+    <div id="plist"></div>
+    <p class="empty" id="empty" hidden>No PDF matches that search.</p>
+    <a class="all" href="https://drive.google.com/drive/folders/1wSX7PqAk5svsVjqTDExMWpmgbaZh9qIm">Open the full Drive folder &#8594;</a>
   </div>
 </section>
 </main>
@@ -114,11 +125,60 @@ footer a{color:#fff}
 {
 const GH='https://github.com/doctorag07/html-to-apk./releases/download/';
 const apps=[
- {i:'img/logo.png',n:'Doctor AG PAST MCQS',v:'Doctor AG MBBS v3.1 · Android and iPhone',f:['Past-paper MCQs by year and topic, with timed mocks, custom tests and search','SAQs where you write and save your own answers','One-line short-recall flashcards','Scores, accuracy, streaks and daily goals for each subject'],b:[['Download APK',GH+'build-9/Doctor-AG-MBBS-v3.1-debug.apk','red'],['Web app (iPhone)','https://doctorag07.github.io/html-to-apk./','ghost']]},
+ {i:'img/logo.png',n:'Doctor AG PAST MCQS',v:'Doctor AG MBBS v3.1 · Android and iPhone',f:['Past-paper MCQs by year and topic, with timed mocks, custom tests and search','SAQs where you write and save your own answers','One-line short-recall flashcards','Scores, accuracy, streaks and daily goals for each subject'],b:[['Download APK',GH+'build-9/Doctor-AG-MBBS-v3.1-debug.apk','red'],['APK from Drive','https://drive.google.com/file/d/1ZiIk48I_KBnQ-NYbVMbG5O5FBoab_Xm2/view','ghost'],['Web app (iPhone)','https://doctorag07.github.io/html-to-apk./','ghost']]},
  {i:'img/logo.png',n:'Doctor AG House Job Kit',v:'v1.0 · Android',f:['Emergency drugs and IV fluid calculators for maintenance, drip rate and burns','Clinical scores and ward templates: presentation, SOAP, SBAR and labs','Case of the Day clinical game with points and streaks'],b:[['Download APK',GH+'build-10/Doctor-AG-House-Job-Kit-v1.0-debug.apk','red']]},
  {i:'img/arrhythmia.png',n:'3D Arrhythmia Lab',v:'Android',f:['A 3D heart showing how the impulse travels from SA node to ventricles','17 rhythms to explore','Heart sounds and murmurs'],b:[['Download APK',GH+'build-6/3D-Arrhythmia-Lab-build6.apk','red']]}
 ];
 document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac"><div class="t"><img src="${a.i}" alt=""><div><h3>${a.n}</h3><span>${a.v}</span></div></div><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><div class="row">${a.b.map(([l,h,c])=>`<a class="btn ${c}" href="${h}">${l}</a>`).join('')}</div></article>`).join('');
+
+const P=[
+['Medicine','Annual exam 2026','Medicine Paper 1, 2026','16p9bfZ1EEtUzoRoLgxb3yEI8eVyP1j97',0.04],
+['Medicine','Annual exam 2026','Medicine Paper 2, 2026','1-IJ878Cl14OyOyjqG4hfMAA1WrAySBFm',0.04],
+['Medicine','CAT papers 2026','Medicine CAT 1','14VmtB6t07lqtj0F8Kg-mo7zaY5OfT4T0',3.8],
+['Medicine','CAT papers 2026','Medicine CAT 2','1HVT5Fvnkvx4lGynq-cEoeWRjD6IUbFG3',4.0],
+['Medicine','CAT papers 2026','Medicine CAT 3','1AIOxwwyniUf2Hf3qCtKnADVqoryRdhNh',5.0],
+['Medicine','CAT papers 2026','Medicine CAT 4','1wk1BICQmlXDV1rMQsvaVnbNIzr94qTVG',4.6],
+['Medicine','MCQs','All Medicine MCQs 2014–2026, topic-wise','1YJQtSL0zJqHpxp1pI-5MvAOWGR6EgRmE',1.2],
+['Medicine','MCQs','Medicine CAT MCQs 2014–2026, topic-wise','1oo4u5s2pd7pvXdY8IWcLwuR1YhnQkZmd',0.6],
+['Medicine','SAQs','Medicine Paper I SAQ answers','1vKzx-MRbFu-HZF4mBzO1Wre8uIDmmvkY',0.5],
+['Medicine','SAQs','Medicine Paper II SAQ answers','16OOfYeqnTuUF-PZXFmpoGqiKlBfAlm2U',0.5],
+['Medicine','SAQs','Skin (dermatology)','1PEsdD-TdVyuLuXzyN8sjUW-Ekd3MNfCY',2.9],
+['Medicine','OSPE','Medicine OSPE station bank with pictures','1MxG2XZJAZBp6z0I0TIBMQnNIy9N_ufXU',52],
+['Surgery','Annual exam 2026','Surgery Paper 1, 2026','1I6gOA7q93GWgFjz2wmfVrBNxJOQyASVc',0.04],
+['Surgery','Annual exam 2026','Surgery Paper 2, 2026','1OVdpoALtDvQAk1KUIbk4wSRngo2e60D1',0.04],
+['Surgery','MCQs','All Surgery MCQs, merged','1gyBG3WOTQeXWJlqHxuFpEenXYXRtC-tE',1.2],
+['Surgery','SAQs Paper 1','Vascular, shock, wounds and pre-op','1wNT0NeL_urGrgodVJW1kpRulZBBHQlnZ',0.5],
+['Surgery','SAQs Paper 1','Nutrition, trauma, burns and neck','14Sp6LNmik3XuyoxbqUKOEUabpYs5qDgr',0.4],
+['Surgery','SAQs Paper 1','Oral, salivary, thyroid and endocrine','1wTefbANC9JiYCWnMLdhpm3hvW5jpGHyv',0.6],
+['Surgery','SAQs Paper 1','Breast, neuro, ortho, skin and lymphatic','1WLANBiOHT1XgrG1FvopFVlV1JhtinzDg',0.4],
+['Surgery','SAQs Paper 1','Classification of neck lumps by site','15e2F14uFnbVETMTl8XKR-6jdfEJRirhM',0.1],
+['Surgery','SAQs Paper 2','Esophagus','1eeWxyaEj8GthoIYiFPpcOvM164fEB0Jq',0.2],
+['Surgery','SAQs Paper 2','Stomach','1aZVazDtCk7jnmlAYDd9gjQeb3ZB7wuLN',0.1],
+['Surgery','SAQs Paper 2','Liver, spleen and biliary','10MfSkQD5x_Y00xEqcKHuT4F80KrONMUr',0.2],
+['Surgery','SAQs Paper 2','Pancreas and endocrine','1fqcy5KiGqjWZD3JXqhA1yYtuHk24SzBr',0.1],
+['Surgery','SAQs Paper 2','Peritoneum','1aZGQiHK3ab2vbVVekFXYIFX8LxqfsNkC',0.1],
+['Surgery','SAQs Paper 2','Hernia','1Qw0vMJVlWTpC0kBWEMCOE2rM8ehB6Ouv',0.1],
+['Surgery','SAQs Paper 2','Intestine, colon and anorectum','1rS31o0fzRa_iw9AARSFhvKc5LbBCtnBG',0.4],
+['Surgery','SAQs Paper 2','Kidney and urinary bladder','19162UmNZx7RImQVEHEl0WYCEMtGuyPCH',0.2],
+['Surgery','SAQs Paper 2','Prostate, urethra, penis and testis','1ZzV8n9yQiJw1SURGzFks_Jq6dTw8MHzZ',0.2],
+['Surgery','SAQs Paper 2','Surgery Paper 2 past papers, merged','1nQKVH1P3tBb-1q1Laqsagc0D36jn0cof',0.5],
+['Surgery','OSPE','Surgery OSPE past papers','1S57crlH3dLLQudu3rjcHAa-7Hsuu27IA',63],
+['Surgery','OSPE','Boys CAT 4 OSPE 2026','1IQF-_fLPMFwdQYwym_e56rJP6oR-EB4w',4.6],
+['Surgery','Plans and checklists','Paper 1 study plan','1Ag5SrGrJ0QoJmeFy6NBZnu6IESEJQZ-C',0.01],
+['Surgery','Plans and checklists','Paper 2 study plan','14o9YIqa_XbvByG18GhTlUjifx_2jAy8o',0.2],
+['Surgery','Plans and checklists','Surgery Paper 1 and 2 past questions','1kRyHR__h-XDi3xXRyCEfnNCfc-XSYg1a',0.2],
+['Surgery','Plans and checklists','Final Year Surgery curriculum checklist','1TiZgOtUAdoLq7XrLK9UiHHT7AzdWpsWl',0.1],
+['Surgery','Plans and checklists','Master exam question bank: General Surgery','1JDyhvREkEu2XRH77EOPoOBYistzwdJoy',0.2]
+];
+const sz=m=>m<1?Math.max(10,Math.round(m*1000/10)*10)+' KB':(m>=10?Math.round(m):m.toFixed(1))+' MB';
+let sub='all';
+const tabs=document.getElementById('tabs'),q=document.getElementById('q'),out=document.getElementById('plist'),em=document.getElementById('empty');
+const draw=()=>{const t=q.value.trim().toLowerCase();const r=P.filter(x=>(sub==='all'||x[0]===sub)&&(!t||(x[0]+' '+x[1]+' '+x[2]).toLowerCase().includes(t)));
+ const groups=[];r.forEach(x=>{const k=(sub==='all'?x[0]+': ':'')+x[1];let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,i:[]});g.i.push(x)});
+ out.innerHTML=groups.map(g=>`<div class="grp"><h3>${g.k}</h3><div class="pl">${g.i.map(x=>`<a class="pf" href="https://drive.google.com/file/d/${x[3]}/view"><i>PDF</i><div><b>${x[2]}</b><span>${sz(x[4])}</span></div><em>Open</em></a>`).join('')}</div></div>`).join('');
+ em.hidden=r.length>0;document.getElementById('pcount').textContent=`${P.length} Final Year MBBS PDFs for Medicine and Surgery. Tap any PDF to open or download it.`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+q.addEventListener('input',draw);draw();
 }
 </script>
 </body>
