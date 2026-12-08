@@ -75,6 +75,34 @@ nav a:hover{background:var(--aqua)}
 footer{background:#04272e;color:#bcd9de;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 footer a{color:#fff}
+.eyebrow{display:inline-block;font:800 12.5px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.apps{gap:22px}
+.ac{padding:0;gap:0;overflow:hidden;border-radius:18px;box-shadow:0 1px 2px rgba(12,31,34,.04),0 12px 32px rgba(12,31,34,.07)}
+.ac .shots{position:relative;height:300px;overflow:hidden;background:radial-gradient(120% 95% at 50% 0%,var(--a1) 0%,var(--a2) 100%)}
+.ac .shots::after{content:"";position:absolute;right:-60px;top:-90px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08)}
+.ac .shots img{position:absolute;width:132px;height:auto;border-radius:18px;border:3px solid rgba(255,255,255,.9);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.ac .shots img:nth-child(1){left:calc(50% - 170px);bottom:-74px;transform:rotate(-8deg)}
+.ac .shots img:nth-child(2){left:calc(50% - 74px);width:148px;bottom:-40px;z-index:2}
+.ac .shots img:nth-child(3){left:calc(50% + 38px);bottom:-74px;transform:rotate(8deg)}
+.ac:hover .shots img:nth-child(1){transform:rotate(-10deg) translateY(-6px)}
+.ac:hover .shots img:nth-child(3){transform:rotate(10deg) translateY(-6px)}
+.ac .bd{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ac .t img{width:60px;height:60px;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+.ac .pill{align-self:flex-start;font:800 12px Archivo,sans-serif;letter-spacing:.02em;padding:5px 10px;border-radius:99px;background:var(--a1);color:#fff}
+.ac .d{color:var(--ink);font-weight:600}
+.ac ul{list-style:none;padding:0;color:var(--mut)}
+.ac li{position:relative;padding:3px 0 3px 26px}
+.ac li::before{content:"";position:absolute;left:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--a1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.btn.pri{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.howto{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.howto>div{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.howto .hi{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--deep);color:#fff;font:800 16px Archivo,sans-serif}
+.howto b{display:block;font:800 17px Archivo,sans-serif}
+.howto p{color:var(--mut);font-size:15.5px;margin-top:4px}
+.howto em{font-style:normal;font-weight:700;color:var(--ink)}
+@media(max-width:960px){.howto{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.ac .shots img:nth-child(1){left:calc(50% - 150px)}.ac .shots img:nth-child(3){left:calc(50% + 18px)}}
 @media(max-width:960px){.apps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}nav{display:none}#q{max-width:none;margin-left:0}}
 </style>
@@ -101,8 +129,12 @@ footer a{color:#fff}
 
 <section class="band" id="apps">
   <div class="wrap">
-    <div class="head"><h2>Apps</h2><p>Free Android downloads. On iPhone, open the web app in Safari and choose Add to Home Screen.</p></div>
+    <div class="head"><span class="eyebrow">Redesigned · December 2026</span><h2>Apps</h2><p>Three free study apps for MBBS students. Open them right here in your browser, add them to your phone's home screen, or download the Android APK.</p></div>
     <div class="apps" id="appList"></div>
+    <div class="howto">
+      <div><span class="hi">i</span><div><b>On iPhone</b><p>Tap <em>Open web app</em> in Safari, then Share → <em>Add to Home Screen</em>. It opens full-screen like an app and works offline.</p></div></div>
+      <div><span class="hi">A</span><div><b>On Android</b><p>Tap <em>Download APK</em> and open the file. Updating from an older version? If your phone says “App not installed”, uninstall the old app first. In Past MCQs, back up your progress from Settings before you do.</p></div></div>
+    </div>
   </div>
 </section>
 
@@ -125,11 +157,17 @@ footer a{color:#fff}
 {
 const GH='https://github.com/doctorag07/html-to-apk./releases/download/';
 const apps=[
- {i:'img/logo.png',n:'Doctor AG PAST MCQS',v:'Doctor AG MBBS v3.1 · Android and iPhone',f:['Past-paper MCQs by year and topic, with timed mocks, custom tests and search','SAQs where you write and save your own answers','One-line short-recall flashcards','Scores, accuracy, streaks and daily goals for each subject'],b:[['Download APK',GH+'build-9/Doctor-AG-MBBS-v3.1-debug.apk','red'],['APK from Drive','https://drive.google.com/file/d/1ZiIk48I_KBnQ-NYbVMbG5O5FBoab_Xm2/view','ghost'],['Web app (iPhone)','https://doctorag07.github.io/html-to-apk./','ghost']]},
- {i:'img/logo.png',n:'Doctor AG House Job Kit',v:'v1.0 · Android',f:['Emergency drugs and IV fluid calculators for maintenance, drip rate and burns','Clinical scores and ward templates: presentation, SOAP, SBAR and labs','Case of the Day clinical game with points and streaks'],b:[['Download APK',GH+'build-10/Doctor-AG-House-Job-Kit-v1.0-debug.apk','red']]},
- {i:'img/arrhythmia.png',n:'3D Arrhythmia Lab',v:'Android',f:['A 3D heart showing how the impulse travels from SA node to ventricles','17 rhythms to explore','Heart sounds and murmurs'],b:[['Download APK',GH+'build-6/3D-Arrhythmia-Lab-build6.apk','red']]}
+ {n:'Doctor AG Past MCQs',v:'v4.0 · new design',p:'Android · iPhone · Web',a:['#3b82f6','#1e3a8a'],ic:'apps/past-mcqs/icon-192.png',web:'apps/past-mcqs/',apk:GH+'build-12/Doctor-AG-MBBS-v4.0-debug.apk',s:'mcq',
+  d:'Final Year MBBS past-paper MCQs and SAQs for Medicine and Surgery.',
+  f:['992 Medicine and 1,005 Surgery MCQs by year and topic','Timed mock exams, custom tests, weak areas and search','SAQs with your own saved answers, plus recall flashcards','XP, streaks, daily goals and dark mode']},
+ {n:'Doctor AG House Job Kit',v:'v2.0 · new design',p:'Android · iPhone · Web',a:['#14b8a6','#0f5f57'],ic:'apps/house-job-kit/icon-192.png',web:'apps/house-job-kit/',apk:GH+'build-13/Doctor-AG-House-Job-Kit-v2.0-debug.apk',s:'hjk',
+  d:'Your pocket survival kit for house job.',
+  f:['28 emergency drug protocols with adult doses','19 calculators and scores: IV fluids, GCS, CURB-65, ABG and more','Daily ward checklist, search and dark mode','22-case clinical game with points and levels']},
+ {n:'3D Arrhythmia Lab',v:'v2.0 · new design',p:'Android · iPhone · Web',a:['#e11d48','#3b0a24'],ic:'apps/arrhythmia-lab/icon-192.png',web:'apps/arrhythmia-lab/',apk:GH+'build-14/3D-Arrhythmia-Lab-build14.apk',s:'arr',
+  d:'Watch the impulse travel through a 3D heart, beat by beat.',
+  f:['17 rhythms with Lead II and V1 drawn in step','Monitor-style or paper ECG','Spot-the-rhythm quiz with XP and streaks','Heart sounds and murmurs with a chest map']}
 ];
-document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac"><div class="t"><img src="${a.i}" alt=""><div><h3>${a.n}</h3><span>${a.v}</span></div></div><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><div class="row">${a.b.map(([l,h,c])=>`<a class="btn ${c}" href="${h}">${l}</a>`).join('')}</div></article>`).join('');
+document.getElementById('appList').innerHTML=apps.map(a=>`<article class="ac" style="--a1:${a.a[0]};--a2:${a.a[1]}"><div class="shots">${[1,2,3].map(k=>`<img src="img/shots/${a.s}-${k}.jpg" alt="${a.n} screenshot" width="360" height="800" loading="lazy">`).join('')}</div><div class="bd"><div class="t"><img src="${a.ic}" alt="" width="60" height="60"><div><h3>${a.n}</h3><span>${a.p}</span></div></div><span class="pill">${a.v}</span><p class="d">${a.d}</p><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><div class="row"><a class="btn pri" href="${a.web}">Open web app</a><a class="btn ghost" href="${a.apk}">Download APK</a></div></div></article>`).join('');
 
 const P=[
 ['Medicine','Annual exam 2026','Medicine Paper 1, 2026','16p9bfZ1EEtUzoRoLgxb3yEI8eVyP1j97',0.04],
