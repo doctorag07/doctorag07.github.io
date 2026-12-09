@@ -316,7 +316,7 @@ const apps=[
   d:'Watch the impulse travel through a 3D heart, beat by beat.',
   f:['17 rhythms with Lead II and V1 drawn in step','Monitor-style or paper ECG','Spot-the-rhythm quiz with XP and streaks','Heart sounds and murmurs with a chest map']}
 ];
-document.getElementById('appList').innerHTML=apps.map((a,i)=>`<article class="ac rv" style="--a1:${a.a[0]};--a2:${a.a[1]};transition-delay:${i*90}ms"><div class="shots"><span class="num">0${i+1}</span>${[1,2,3].map(k=>`<img src="img/shots/${a.s}-${k}.jpg" alt="${a.n} screenshot" width="360" height="800" loading="lazy">`).join('')}</div><div class="bd"><div class="t"><img src="${a.ic}" alt="" width="58" height="58"><div><h3>${a.n}</h3><span>${a.p}</span></div></div><span class="pill">${a.v}</span><p class="d">${a.d}</p><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><div class="row"><a class="btn pri" href="${a.web}">Open web app</a><a class="btn out" href="${a.apk}">Download APK</a></div></div></article>`).join('');
+document.getElementById('appList').innerHTML=apps.map((a,i)=>`<article class="ac rv" style="--a1:${a.a[0]};--a2:${a.a[1]};transition-delay:${i*90}ms"><div class="shots"><span class="num">0${i+1}</span>${[1,2,3].map(k=>`<img src="img/shots/${a.s}-${k}.jpg" alt="${a.n} screenshot" width="360" height="800" loading="lazy">`).join('')}</div><div class="bd"><div class="t"><img src="${a.ic}" alt="" width="58" height="58"><div><h3>${a.n}</h3><span>${a.p}</span></div></div><span class="pill">${a.v}</span><p class="d">${a.d}</p><ul>${a.f.map(f=>`<li>${f}</li>`).join('')}</ul><div class="row"><a class="btn pri" href="${a.web}" data-goatcounter-click="open-${a.s}" data-goatcounter-title="Open web app: ${a.n}">Open web app</a><a class="btn out" href="${a.apk}" data-goatcounter-click="apk-${a.s}" data-goatcounter-title="APK download: ${a.n}">Download APK</a></div></div></article>`).join('');
 
 const P=[
 ['Medicine','Annual exam 2026','Medicine Paper 1, 2026','16p9bfZ1EEtUzoRoLgxb3yEI8eVyP1j97',0.04],
@@ -363,7 +363,7 @@ let sub='all';
 const tabs=document.getElementById('tabs'),q=document.getElementById('q'),out=document.getElementById('plist'),em=document.getElementById('empty');
 const draw=()=>{const t=q.value.trim().toLowerCase();const r=P.filter(x=>(sub==='all'||x[0]===sub)&&(!t||(x[0]+' '+x[1]+' '+x[2]).toLowerCase().includes(t)));
  const groups=[];r.forEach(x=>{const k=(sub==='all'?x[0]+': ':'')+x[1];let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,i:[]});g.i.push(x)});
- out.innerHTML=groups.map(g=>`<div class="grp"><h3>${g.k}<small>${g.i.length}</small></h3><div class="pl">${g.i.map(x=>`<a class="pf" href="https://drive.google.com/file/d/${x[3]}/view"><i class="${x[0]==='Surgery'?'s':''}">PDF</i><div><b>${x[2]}</b><span>${x[0]} · ${sz(x[4])}</span></div><em>${arrow}</em></a>`).join('')}</div></div>`).join('');
+ out.innerHTML=groups.map(g=>`<div class="grp"><h3>${g.k}<small>${g.i.length}</small></h3><div class="pl">${g.i.map(x=>`<a class="pf" href="https://drive.google.com/file/d/${x[3]}/view" data-goatcounter-click="pdf-${x[3]}" data-goatcounter-title="PDF: ${x[2]}"><i class="${x[0]==='Surgery'?'s':''}">PDF</i><div><b>${x[2]}</b><span>${x[0]} · ${sz(x[4])}</span></div><em>${arrow}</em></a>`).join('')}</div></div>`).join('');
  em.hidden=r.length>0;document.getElementById('pcount').textContent=`${P.length} Medicine and Surgery PDFs. Tap any PDF to open or download it.`};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sub=b.dataset.s;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 q.addEventListener('input',draw);draw();
@@ -403,5 +403,6 @@ if(!reduce)document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.datase
 })();
 }
 </script>
+<script data-goatcounter="https://doctorag07.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
