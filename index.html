@@ -182,6 +182,13 @@ nav a.ig{background:#fff;color:#04161a;opacity:1}
 .btn.insta{background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf);color:#fff}
 .btn.insta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px #d62976}
 
+.vis{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.vis[hidden]{display:none}
+.vis div{padding:20px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.vis b{display:block;font:800 clamp(28px,4vw,40px)/1 var(--hd);color:#fff}
+.vis span{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:600;color:#93b8b3}
+.vis .live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:ping 1.6s infinite;box-shadow:0 0 0 0 rgba(255,77,94,.7)}
+@media(max-width:760px){.vis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vis div{padding:14px 10px;border-radius:18px;text-align:center}.vis span{justify-content:center;font-size:12px}}
 footer{background:#020c0b;color:#8fb0ac;font-size:14.5px;padding:28px 0 calc(28px + env(safe-area-inset-bottom))}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
 footer a{color:#fff}
@@ -277,6 +284,11 @@ footer a{color:#fff}
       <div><h2>Follow @doctorag07</h2><p>New apps, PDFs and exam tips land on Instagram first.</p></div>
       <a class="btn insta" href="https://www.instagram.com/doctorag07/">Follow on Instagram</a>
     </div>
+    <div class="vis rv" id="vis" hidden aria-live="polite">
+      <div><b data-k="views">–</b><span>Total visits</span></div>
+      <div><b data-k="people">–</b><span>Unique visitors</span></div>
+      <div><b data-k="today">–</b><span class="live"><i></i>Today</span></div>
+    </div>
   </div>
 </section>
 </main>
@@ -369,6 +381,26 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 if(!reduce)document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now(),d=1400;
  const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+/* visitor counter (countapi.mileshilliard.com, no sign-up) */
+(async()=>{
+ const API='https://countapi.mileshilliard.com/api/v1/',NS='doctorag07_site_';
+ const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'}).replaceAll('-','');
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+ const call=async(op,key)=>{const r=await fetch(API+op+'/'+NS+key);if(!r.ok){if(op==='get')return 0;throw 0}const j=await r.json();return +j.value||0};
+ try{
+  const seenEver=ls('dag_seen'),seenToday=ls('dag_day')===day,newSession=!sessionStorage.getItem('dag_s');
+  const [views,people,today]=await Promise.all([
+   call(newSession?'hit':'get','views'),
+   call(seenEver?'get':'hit','visitors'),
+   call(seenToday?'get':'hit','day_'+day)]);
+  try{sessionStorage.setItem('dag_s','1')}catch(e){}
+  ls('dag_seen','1');ls('dag_day',day);
+  const v={views,people,today},box=document.getElementById('vis');
+  box.querySelectorAll('[data-k]').forEach(el=>el.textContent=Math.max(1,v[el.dataset.k]).toLocaleString('en-US'));
+  box.hidden=false;io.observe(box);
+ }catch(e){}
+})();
 }
 </script>
 </body>
